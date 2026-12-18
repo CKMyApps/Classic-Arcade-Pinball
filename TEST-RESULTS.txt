@@ -11,3 +11,7 @@ Web 0.1.1 — round-ball hotfix
 PASS — JS syntax; all 8 engine tests unchanged.
 PASS — DOM contract: visible ball uses a 50% border radius, square aspect ratio, exactly 2 × the physics radius, does not intercept touches, starts centered on the shooter, and tracks the simulated ball coordinates during a launch. Existing menu, saves, donation, and controls still pass.
 NOT RUN — actual Safari / Chromium magnification check (browser binary unavailable).
+
+Web 0.1.2 — developer logo
+PASS — original PNG asset decodes, is referenced only in Credits, and is precached for offline use. All engine and mocked DOM regressions pass.
+NOT RUN — visual check in Safari.

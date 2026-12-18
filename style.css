@@ -45,3 +45,6 @@ footer{color:var(--muted);font-size:10px;letter-spacing:.07em;text-align:center;
 body{padding:5px 12px 8px}.topbar{padding-bottom:5px}.brand img{width:30px;height:30px}.brand small{display:none}.topbar .minimal{min-height:32px;padding:5px 10px}.game{width:min(100%,calc((100dvh - 144px)*1.6 + 18px))}.game-nav{margin-bottom:4px}.game-nav .minimal{min-height:30px;padding:4px 8px}.cabinet{padding:6px}.hud{padding:1px 4px 4px}.hud strong{font-size:20px}.hud #player{font-size:13px}.hud span{font-size:9px}.status{min-height:20px;padding:4px 0;font-size:10px}.controls button{min-height:32px}.keyboard-tip,footer{display:none}.panel{margin:4px 0;padding:16px}.menu-icon{width:60px;height:60px;margin-bottom:9px}h1{font-size:19px;margin-bottom:8px}.menu .main-btn{min-height:34px;margin:6px 0}.version{margin-top:10px}.dialog{max-height:96dvh;overflow:auto}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* Developer emblem belongs on Credits, not on the game icon. */
+.credits-logo{display:block;width:112px;height:112px;max-width:100%;object-fit:contain;margin:0 auto 18px}

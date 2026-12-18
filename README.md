@@ -1,4 +1,4 @@
-# Classic Arcade Pinball — Web 0.1.1
+# Classic Arcade Pinball — Web 0.1.2
 CK My Apps • Created by Christos A. Kazantzoglou
 
 A standalone original 8-bit pinball game with a landscape, pixel-rendered table and its own geometry, scoring system, art and audio. The web version is separate from the native iOS project.
@@ -43,3 +43,6 @@ This build was verified with Node engine tests and a mocked-DOM/canvas test. The
 
 ## 0.1.1
 Fixed square-looking pinball: the ball is now a smooth circular silver sphere, separate from the pixelated table and scanlines. Its visible diameter matches the existing physics radius. The table, controls, scoring, preferences and save format are unchanged. The startup donation behavior is unchanged.
+
+## 0.1.2
+Replaced the game icon in the Credits screen with the original CK My Apps emblem. The app icon and branding in the main menu and header are unchanged.
