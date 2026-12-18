@@ -17,7 +17,19 @@ const screens=["menu","game","setup","instructions","options","creditPage"];
 let engine=null,screen="menu",paused=false,charge=null,flash={},noticeUntil=0,acc=0,last=0,lastSave=0,storageOk=true;
 let keyLeft=false,keyRight=false;
 const pointerRoles=new Map();
-const ctx=$("table").getContext("2d",{alpha:false});ctx.imageSmoothingEnabled=false;
+const tableCanvas=$("table");
+const ctx=tableCanvas.getContext("2d",{alpha:false});ctx.imageSmoothingEnabled=false;
+// Keep the table pixelated, but render the ball independently as a true circle.
+// The percentage diameter matches the physics radius at every viewport scale.
+const pinball=document.createElement("span");
+pinball.id="pinball-sphere";
+pinball.setAttribute("aria-hidden","true");
+Object.assign(pinball.style,{
+ position:"absolute",display:"block",width:(2*P.R/P.W*100)+"%",aspectRatio:"1 / 1",
+ borderRadius:"50%",transform:"translate(-50%, -50%)",pointerEvents:"none",
+ background:"radial-gradient(circle at 31% 27%, #ffffff 0%, #f7f9ff 20%, #c6d0df 48%, #7d899e 80%, #b5becd 100%)"
+});
+tableCanvas.insertAdjacentElement("afterend",pinball);
 let audio=null;
 function unlock(){if(!prefs.sound)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!audio&&A)audio=new A();if(audio?.state==="suspended")audio.resume().catch(()=>{});}catch{}}
 function tone(kind){
@@ -141,7 +153,12 @@ function draw(){
  // Flippers and their pivot pixels.
  line(P.flipper(true,engine?.la??.30),7,"#f4f4ff");line(P.flipper(false,engine?.ra??Math.PI-.30),7,"#f4f4ff");
  ctx.fillStyle=gold;ctx.fillRect(438,277-Math.round(powerNow()*32),9,Math.round(powerNow()*32));ctx.fillStyle="#fff";ctx.fillRect(433,278,19,5);
- if(s.phase!=="finished"){ctx.fillStyle="#faf9ff";ctx.fillRect(Math.round(s.x-3),Math.round(s.y-3),7,7);ctx.fillStyle="#9c9aaa";ctx.fillRect(Math.round(s.x),Math.round(s.y+2),3,2);}
+ // The smooth silver sphere is independent of the canvas scanlines and pixel scaling.
+ pinball.hidden=s.phase==="finished";
+ if(!pinball.hidden){
+   pinball.style.left=(s.x/P.W*100)+"%";
+   pinball.style.top=(s.y/P.H*100)+"%";
+ }
  // Restrained scanline texture: no expensive CSS overlay or cloned graphics.
  ctx.fillStyle="rgba(0,0,0,.10)";for(let y=1;y<P.H;y+=3)ctx.fillRect(0,y,P.W,1);
 }

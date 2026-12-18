@@ -1,4 +1,4 @@
-# Classic Arcade Pinball — Web 0.1.0
+# Classic Arcade Pinball — Web 0.1.1
 CK My Apps • Created by Christos A. Kazantzoglou
 
 A standalone original 8-bit pinball game with a landscape, pixel-rendered table and its own geometry, scoring system, art and audio. The web version is separate from the native iOS project.
@@ -40,3 +40,6 @@ python3 -m http.server 8765
 CHROMIUM=/path/to/chrome node tests/browser.test.cjs
 ```
 This build was verified with Node engine tests and a mocked-DOM/canvas test. The local Chromium executable was unavailable (wrapper points to a missing browser binary), so actual browser rendering, mobile viewport, and real touch behavior still need validation. See TEST-RESULTS.txt.
+
+## 0.1.1
+Fixed square-looking pinball: the ball is now a smooth circular silver sphere, separate from the pixelated table and scanlines. Its visible diameter matches the existing physics radius. The table, controls, scoring, preferences and save format are unchanged. The startup donation behavior is unchanged.

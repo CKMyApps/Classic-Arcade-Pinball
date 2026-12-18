@@ -17,6 +17,7 @@ class El {
  getContext(){return canvas.getContext("2d");}
  getBoundingClientRect(){return {left:0,top:0,width:P.W,height:P.H}}
  setPointerCapture(){}
+ insertAdjacentElement(where,element){assert.equal(where,"afterend");this.adjacent=element;}
  querySelectorAll(){return [];}
 }
 for(const m of html.matchAll(/<([a-z]+)\b([^>]*?)>/g)){
@@ -42,9 +43,19 @@ el("language").value="en";el("language").onchange();el("swatches").children[0].e
 click("donateSettings");click("skipDonate");click("credits");assert.equal(el("creditPage").hidden,false);click("creditsBack");
 returns[0].onclick();click("new");assert.equal(el("donateModal").hidden,true);
 el("players").value="2";el("players").onchange();el("name1").value="Chris";el("name2").value="Alex";click("start");
-assert.equal(el("game").hidden,false);assert.equal(el("donateModal").hidden,true);assert.equal(saved().players[0].name,"Chris");assert.equal(saved().players[1].name,"Alex");
+assert.equal(el("game").hidden,false);
+const sphere=el("table").adjacent;
+assert.equal(sphere.id,"pinball-sphere");
+assert.equal(sphere.style.borderRadius,"50%");
+assert.equal(sphere.style.aspectRatio,"1 / 1");
+assert.equal(sphere.style.pointerEvents,"none");
+assert.equal(parseFloat(sphere.style.width),2*P.R/P.W*100);
+assert.equal(parseFloat(sphere.style.left),443/P.W*100);
+assert.equal(parseFloat(sphere.style.top),264/P.H*100);
+assert.equal(sphere.hidden,false);assert.equal(el("donateModal").hidden,true);assert.equal(saved().players[0].name,"Chris");assert.equal(saved().players[1].name,"Alex");
 fs.writeFileSync("tests/playfield.png",canvas.toBuffer("image/png"));
-emit("keydown"," ");clock+=500;emit("keyup"," ");assert.equal(saved().phase,"playing");tick();
+emit("keydown"," ");clock+=500;emit("keyup"," ");assert.equal(saved().phase,"playing");tick();tick(16);
+assert.notEqual(parseFloat(sphere.style.top),264/P.H*100);
 emit("keydown","ArrowLeft");emit("keydown","ArrowRight");assert(el("flipL").classList.contains("active")&&el("flipR").classList.contains("active"));
 emit("keyup","ArrowLeft");emit("keyup","ArrowRight");click("pause");assert.equal(el("banner").textContent,"PAUSED");
 click("back");assert.equal(el("load").disabled,false);click("load");assert.equal(el("player").textContent,"Chris");
@@ -55,4 +66,4 @@ el("table").dispatch("pointerdown",{pointerId:3,clientX:100,clientY:200});el("ta
 assert(el("flipL").classList.contains("active")&&el("flipR").classList.contains("active"));
 el("table").dispatch("pointerup",{pointerId:3});assert(!el("flipL").classList.contains("active")&&el("flipR").classList.contains("active"));
 el("table").dispatch("pointercancel",{pointerId:4});assert(!el("flipR").classList.contains("active"));
-console.log("PASS DOM contract: startup donate, skip, menu, 8 colors, language, credits, new game, save/load, replacement warning, launch, pause, keyboard and simulated multitouch handlers");
+console.log("PASS DOM contract: startup donate, skip, menu, 8 colors, language, credits, new game, save/load, replacement warning, launch, pause, keyboard and simulated multitouch handlers, circular ball geometry and position updates");

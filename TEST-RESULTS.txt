@@ -6,3 +6,8 @@ PASS — actual canvas-rendered playfield exported and visually inspected (tests
 NOT RUN — real Chromium/Playwright UI and mobile viewport tests: installed executable wrapper refers to missing binary /usr/lib/chromium/chromium. Included reusable test for a machine with Chromium.
 NOT RUN — native iOS Xcode compilation (separate project); real Safari/iPhone touch, fullscreen and installed PWA lifecycle.
 No publication or GitHub changes were performed.
+
+Web 0.1.1 — round-ball hotfix
+PASS — JS syntax; all 8 engine tests unchanged.
+PASS — DOM contract: visible ball uses a 50% border radius, square aspect ratio, exactly 2 × the physics radius, does not intercept touches, starts centered on the shooter, and tracks the simulated ball coordinates during a launch. Existing menu, saves, donation, and controls still pass.
+NOT RUN — actual Safari / Chromium magnification check (browser binary unavailable).
