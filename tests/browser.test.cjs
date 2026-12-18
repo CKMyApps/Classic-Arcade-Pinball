@@ -1,0 +1,37 @@
+const {chromium}=require("playwright");
+const assert=require("node:assert/strict");
+(async()=>{
+ const browser=await chromium.launch({...(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{}),headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
+ const ctx=await browser.newContext({viewport:{width:1100,height:850}});
+ const p=await ctx.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));
+ await p.goto("http://127.0.0.1:8765/index.html");await p.locator("#donateModal").waitFor({state:"visible"});
+ assert(await p.locator("#paypal").getAttribute("href")==="https://www.paypal.com/donate/?hosted_button_id=UR3QDVNHJ22GA");
+ await p.locator("#skipDonate").click();assert(await p.locator("#donateModal").isHidden());assert(await p.locator("#load").isDisabled());
+ await p.screenshot({path:"tests/menu-desktop.png",fullPage:true});
+ await p.locator("#settings").click();assert.equal(await p.locator(".swatch").count(),8);
+ await p.locator(".swatch").nth(1).click();assert.equal(await p.locator(".swatch").nth(1).getAttribute("aria-pressed"),"true");
+ await p.locator("#sounds").uncheck();await p.locator("#language").selectOption("el");assert.equal(await p.locator("#credits").innerText(),"ΔΗΜΙΟΥΡΓΟΙ");
+ await p.locator("#language").selectOption("en");await p.locator(".swatch").first().click();await p.locator("#donateSettings").click();await p.locator("#skipDonate").click();
+ await p.locator("#credits").click();assert(await p.locator("#creditPage").isVisible());await p.locator("#creditsBack").click();
+ await p.locator("#options .return").click();await p.locator("#new").click();assert(await p.locator("#donateModal").isHidden());
+ await p.locator("#players").selectOption("2");await p.locator("#name1").fill("Chris");await p.locator("#name2").fill("Alex");await p.locator("#start").click();assert(await p.locator("#game").isVisible());assert(await p.locator("#donateModal").isHidden());assert.equal(await p.locator("#player").innerText(),"Chris");
+ await p.screenshot({path:"tests/game-desktop.png",fullPage:true});
+ await p.keyboard.down(" ");await p.waitForTimeout(500);await p.keyboard.up(" ");await p.waitForTimeout(250);
+ const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem("ckmyapps.pinball.save.v1")));assert.equal(saved.phase,"playing");
+ await p.keyboard.down("ArrowLeft");await p.keyboard.down("ArrowRight");assert(await p.locator("#flipL").evaluate(e=>e.classList.contains("active")));assert(await p.locator("#flipR").evaluate(e=>e.classList.contains("active")));await p.keyboard.up("ArrowLeft");await p.keyboard.up("ArrowRight");
+ await p.locator("#pause").click();assert.equal(await p.locator("#banner").innerText(),"PAUSED");await p.locator("#back").click();assert(await p.locator("#load").isEnabled());
+ await p.locator("#load").click();assert.equal(await p.locator("#player").innerText(),"Chris");await p.locator("#back").click();
+ await p.reload();await p.locator("#donateModal").waitFor({state:"visible"});await p.locator("#skipDonate").click();assert(await p.locator("#load").isEnabled());await p.locator("#new").click();assert(await p.locator("#replaceNote").isVisible());assert(await p.locator("#donateModal").isHidden());
+ assert.deepEqual(errors,[]);
+ // Mobile landscape and portrait layout and pointer launch.
+ const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+ const m=await mobile.newPage();m.on("pageerror",e=>errors.push(e.message));await m.goto("http://127.0.0.1:8765/index.html");await m.locator("#skipDonate").tap();await m.locator("#new").tap();await m.locator("#start").tap();
+ await m.screenshot({path:"tests/game-mobile-portrait.png",fullPage:true});
+ let bb=await m.locator("#shoot").boundingBox();assert(bb.width>60&&bb.height>=44);
+ await m.locator("#shoot").tap();const launched=await m.evaluate(()=>JSON.parse(localStorage.getItem("ckmyapps.pinball.save.v1")));assert.equal(launched.phase,"playing");
+ await m.setViewportSize({width:844,height:390});await m.waitForTimeout(200);await m.screenshot({path:"tests/game-mobile-landscape.png",fullPage:true});
+ assert.equal(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ assert.deepEqual(errors,[]);
+ console.log("PASS browser: launch modal, skip, donor link, menu, settings all 8 colors, translations, credits, duo setup, keyboard launch and two flippers, pause/save/load, startup reload, replace warning, mobile touch & layouts, no page errors");
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

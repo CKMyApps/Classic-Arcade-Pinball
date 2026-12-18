@@ -1,0 +1,8 @@
+Web 0.1.0
+PASS — JavaScript syntax checks (engine.js, app.js, sw.js).
+PASS — 8 automated engine tests: original table geometry and save validation; weak/medium/strong launch reaches playfield; finite simulation; bumper score; target bonus; independent flippers; alternating turns/end; save roundtrip and invalid data.
+PASS — mocked DOM contract (actual app.js + native canvas): startup Donate, Skip, menu navigation, 8 color options, Greek/English, Donate from Settings, Credits, new game without donation modal, names, local save/load, replacement warning, keyboard controls, pause, simulated pointer launch and two simultaneous pointer inputs.
+PASS — actual canvas-rendered playfield exported and visually inspected (tests/playfield.png).
+NOT RUN — real Chromium/Playwright UI and mobile viewport tests: installed executable wrapper refers to missing binary /usr/lib/chromium/chromium. Included reusable test for a machine with Chromium.
+NOT RUN — native iOS Xcode compilation (separate project); real Safari/iPhone touch, fullscreen and installed PWA lifecycle.
+No publication or GitHub changes were performed.

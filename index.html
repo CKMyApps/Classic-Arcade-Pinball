@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100b20"><title>Classic Arcade Pinball • CK My Apps</title>
+<link rel="icon" type="image/png" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+</head><body>
+<header class="topbar">
+  <div class="brand"><img src="assets/icon-192.png" alt=""><div><strong>CLASSIC ARCADE <span>PINBALL</span></strong><small>CK MY APPS</small></div></div>
+  <button id="fullscreen" class="minimal" aria-label="Full screen" title="Full screen">⛶</button>
+</header>
+<main id="app">
+  <section id="menu" class="menu panel" aria-labelledby="menu-title">
+    <img class="menu-icon" src="assets/icon-192.png" alt="Classic Arcade Pinball">
+    <h1 id="menu-title">CLASSIC ARCADE<br><span>PINBALL</span></h1>
+    <nav class="menu-actions" aria-label="Main menu">
+      <button id="new" class="main-btn primary" data-i18n="new">NEW GAME</button>
+      <button id="load" class="main-btn" data-i18n="load">LOAD GAME</button>
+      <button id="help" class="main-btn" data-i18n="help">INSTRUCTIONS</button>
+      <button id="settings" class="main-btn" data-i18n="settings">SETTINGS</button>
+    </nav>
+    <small class="version">WEB • BUILD 0.1.0</small>
+  </section>
+  <section id="game" class="game" hidden aria-label="Pinball">
+    <div class="game-nav"><button id="back" class="minimal" data-i18n="back">← MENU</button><button id="pause" class="minimal" data-i18n="pause">PAUSE</button></div>
+    <div class="cabinet">
+      <div class="hud" aria-live="off"><div><span data-i18n="player">PLAYER</span><strong id="player">1</strong></div><div class="score"><span data-i18n="score">SCORE</span><strong id="score">0000000</strong></div><div><span data-i18n="balls">BALLS</span><strong id="balls">3</strong></div></div>
+      <div class="display"><canvas id="table" width="480" height="300" aria-label="Pinball playfield"></canvas><div id="banner" class="banner" hidden></div></div>
+      <div class="status" id="status" aria-live="polite"></div>
+      <div class="controls"><button id="flipL" data-i18n="left">◀ LEFT</button><button id="shoot" class="shoot" data-i18n="launch">LAUNCH</button><button id="flipR" data-i18n="right">RIGHT ▶</button></div>
+      <div class="keyboard-tip" data-i18n="keyboard">← / A • SPACE • D / →</div>
+    </div>
+  </section>
+  <section id="setup" class="panel" hidden>
+    <h2 data-i18n="new">NEW GAME</h2>
+    <div class="field"><label for="players" data-i18n="players">Players</label><select id="players"><option value="1" data-i18n="solo">1 • Solo</option><option value="2" data-i18n="duo">2 • Local two-player</option></select></div>
+    <div class="field"><label for="name1" data-i18n="name1">Player 1 name</label><input id="name1" maxlength="20" autocomplete="off" placeholder="Player 1"></div>
+    <div class="field" id="name2row" hidden><label for="name2" data-i18n="name2">Player 2 name</label><input id="name2" maxlength="20" autocomplete="off" placeholder="Player 2"></div>
+    <p id="replaceNote" class="warning" hidden data-i18n="replace">Starting a new game will replace the existing saved game.</p>
+    <button id="start" class="main-btn primary" data-i18n="start">START GAME</button>
+    <button class="return main-btn" data-i18n="back">← MENU</button>
+  </section>
+  <section id="instructions" class="panel" hidden>
+    <h2 data-i18n="help">INSTRUCTIONS</h2>
+    <div class="copy"><p data-i18n="how1">Hold Space or LAUNCH to charge the plunger, then release. You can also drag downward in the right-side shooter lane.</p><p data-i18n="how2">Use Left Arrow / A and Right Arrow / D, or touch the left and right halves of the table. Both fingers can operate the flippers.</p><p data-i18n="how3">Hit the bumpers to score their displayed values. Light all four golden targets for 1,200 bonus points plus an extra ball, up to two extra balls per player.</p><p data-i18n="how4">Each player starts with three balls. Two players alternate when a ball drains. Highest total wins. Load Game restores the last saved local game in this browser. Press P or Pause to pause.</p></div>
+    <button class="return main-btn" data-i18n="back">← MENU</button>
+  </section>
+  <section id="options" class="panel" hidden>
+    <h2 data-i18n="settings">SETTINGS</h2>
+    <div class="field setting"><label for="sounds" data-i18n="sounds">Sounds</label><input id="sounds" type="checkbox" checked></div>
+    <div class="field setting"><label for="language" data-i18n="language">Language</label><select id="language"><option value="en">English</option><option value="el">Ελληνικά</option></select></div>
+    <h3 data-i18n="colors">Obstacle color</h3><div class="swatches" id="swatches" role="group" aria-label="Obstacle color"></div>
+    <button id="donateSettings" class="main-btn" data-i18n="donate">DONATE</button>
+    <button id="credits" class="main-btn" data-i18n="credits">CREDITS</button>
+    <button class="return main-btn" data-i18n="back">← MENU</button>
+  </section>
+  <section id="creditPage" class="panel" hidden>
+    <h2 data-i18n="credits">CREDITS</h2><img class="menu-icon" src="assets/icon-192.png" alt="">
+    <p>Classic Arcade Pinball</p><p>Created by Christos A. Kazantzoglou</p><p>CK My Apps • © 2026</p><p>Web Build 0.1.0</p>
+    <button id="creditsBack" class="main-btn" data-i18n="settings">SETTINGS</button>
+  </section>
+</main>
+<div id="donateModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="donateTitle" hidden>
+  <div class="dialog"><img src="assets/icon-192.png" alt="" class="menu-icon"><h2 id="donateTitle" data-i18n="support">SUPPORT CK MY APPS</h2><p data-i18n="donateText">Enjoy the game for free. If you're having fun, you can support future CK My Apps projects with a voluntary donation.</p>
+  <a class="main-btn primary" id="paypal" href="https://www.paypal.com/donate/?hosted_button_id=UR3QDVNHJ22GA" target="_blank" rel="noopener noreferrer" data-i18n="donate">DONATE</a><button id="skipDonate" class="main-btn" data-i18n="skip">SKIP • PLAY FREE</button></div>
+</div>
+<div id="finishModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="finishTitle"><div class="dialog"><h2 id="finishTitle" data-i18n="gameover">GAME OVER</h2><div id="finalScores"></div><p id="winner"></p><button id="finishMenu" class="main-btn primary" data-i18n="back">← MENU</button></div></div>
+<footer>© 2026 CK My Apps</footer>
+<script src="engine.js"></script><script src="app.js"></script>
+</body></html>
