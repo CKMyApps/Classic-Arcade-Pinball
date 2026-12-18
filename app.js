@@ -174,5 +174,5 @@ document.addEventListener("keydown",e=>{
 });
 translate();refreshLoad();draw();requestAnimationFrame(frame);
 // Startup donation prompt, once for each actual document launch. New Game never opens it.
-donateOpen();
+if (!['reload','back_forward'].includes(performance.getEntriesByType?.('navigation')[0]?.type)) donateOpen();
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
