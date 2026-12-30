@@ -7,6 +7,8 @@
   "use strict";
   const W=480,H=300,R=4.3,STEP=1/240;
   const wall=(x1,y1,x2,y2)=>({x1,y1,x2,y2});
+  const SHOOTER_X=422, SHOOTER_CLEAR=SHOOTER_X-(R+2)-.012;
+  const shooterGate=wall(SHOOTER_X,17,SHOOTER_X,64);
   const walls=[
     wall(18,48,51,15),wall(51,15,420,15),wall(420,15,462,53),
     wall(18,48,18,213),wall(462,53,462,284),wall(422,64,422,284),
@@ -33,17 +35,20 @@
   function create(names=["Player 1"]) {
     const players=names.slice(0,2).map((n,i)=>({name:String(n||"Player "+(i+1)).slice(0,20),score:0,balls:3,bonus:0}));
     if(!players.length) players.push({name:"Player 1",score:0,balls:3,bonus:0});
-    return {version:1,players,turn:0,phase:"ready",x:443,y:264,vx:0,vy:0,lit:[],seconds:0};
+    return {version:1,players,turn:0,phase:"ready",entered:false,x:443,y:264,vx:0,vy:0,lit:[],seconds:0};
   }
   function valid(s) {
     return s && s.version===1 && Array.isArray(s.players) && s.players.length>=1 && s.players.length<=2 &&
       s.players.every(p=>typeof p.name==="string" && Number.isInteger(p.score) && p.score>=0 && Number.isInteger(p.balls) && p.balls>=0 && p.balls<=5 && Number.isInteger(p.bonus) && p.bonus>=0 && p.bonus<=2) &&
-      Number.isInteger(s.turn) && s.turn>=0 && s.turn<s.players.length && ["ready","playing"].includes(s.phase) &&
+      Number.isInteger(s.turn) && s.turn>=0 && s.turn<s.players.length && ["ready","playing"].includes(s.phase) && (s.entered===undefined||typeof s.entered==="boolean") &&
       ["x","y","vx","vy","seconds"].every(k=>Number.isFinite(s[k])) && Array.isArray(s.lit) && s.lit.every(i=>Number.isInteger(i)&&i>=0&&i<targets.length);
   }
   class Engine {
     constructor(state=create(),event=()=>{}) {
-      this.s=JSON.parse(JSON.stringify(state));this.event=event;this.left=false;this.right=false;
+      this.s=JSON.parse(JSON.stringify(state));
+      // Older saves have no gate state; infer it from the current ball position.
+      if(this.s.entered===undefined)this.s.entered=this.s.phase==="playing"&&this.s.x<=SHOOTER_CLEAR;
+      this.event=event;this.left=false;this.right=false;
       this.la=.30;this.ra=Math.PI-.30;this.cool={};this.t=0;this.slow=0;this.flight=0;
     }
     input(left,right) {
@@ -52,7 +57,7 @@
     }
     launch(power=.6) {
       if(this.s.phase!=="ready")return false;
-      Object.assign(this.s,{x:443,y:264,vx:0,vy:-(570+clamp(power,0,1)*280),phase:"playing"});
+      Object.assign(this.s,{x:443,y:264,vx:0,vy:-(570+clamp(power,0,1)*280),phase:"playing",entered:false});
       this.slow=0;this.flight=0;this.event("launch");return true;
     }
     score(n){this.s.players[this.s.turn].score+=n;}
@@ -63,11 +68,11 @@
       for(let n=1;n<=s.players.length;n++){
         const i=(s.turn+n)%s.players.length;
         if(s.players[i].balls>0){
-          Object.assign(s,{turn:i,phase:"ready",x:443,y:264,vx:0,vy:0,lit:[]});
+          Object.assign(s,{turn:i,phase:"ready",entered:false,x:443,y:264,vx:0,vy:0,lit:[]});
           this.cool={};this.event("drain");return;
         }
       }
-      s.phase="finished";s.vx=s.vy=0;this.event("drain");this.event("finish");
+      s.phase="finished";s.entered=false;s.vx=s.vy=0;this.event("drain");this.event("finish");
     }
     segment(w,r,rebound) {
       const s=this.s,ax=w.x2-w.x1,ay=w.y2-w.y1;
@@ -118,12 +123,22 @@
           s.vy=Math.min(s.vy,-310);s.vx+=left?95:-95;this.cool[left?"fL":"fR"]=this.t+.1;
         }
       });
-      if(s.x>427&&s.y>=283&&s.vy>0) {Object.assign(s,{phase:"ready",x:443,y:264,vx:0,vy:0});this.event("retry");return;}
+      // Once the entire ball enters the playfield, close the one-way shooter gate.
+      // A directional boundary avoids tunneling through the gate or the rail seam.
+      if(!s.entered&&s.x<=SHOOTER_CLEAR)s.entered=true;
+      if(s.entered&&s.x>SHOOTER_CLEAR&&s.y<284){
+        s.x=SHOOTER_CLEAR;
+        if(s.vx>0)s.vx*=-.78;
+      }
+      if(s.x>427&&s.y>=283&&s.vy>0) {
+        if(s.entered){this.drain();return;}
+        Object.assign(s,{phase:"ready",entered:false,x:443,y:264,vx:0,vy:0});this.event("retry");return;
+      }
       if(s.y>H+8||s.x<0||s.x>W||s.y< -8){this.drain();return;}
       if(length(s.vx,s.vy)<23){this.slow+=dt;}else{this.slow=0;}
       if(this.slow>1.2){s.vx=s.x<W/2?105:-105;s.vy=-120;this.slow=0;}
     }
     snapshot(){return JSON.parse(JSON.stringify(this.s));}
   }
-  return {W,H,R,STEP,walls,bumpers,targets,flipper,create,valid,Engine};
+  return {W,H,R,STEP,walls,shooterGate,bumpers,targets,flipper,create,valid,Engine};
 });

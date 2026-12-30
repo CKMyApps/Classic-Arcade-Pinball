@@ -1,4 +1,4 @@
-# Classic Arcade Pinball — Web 0.1.2
+# Classic Arcade Pinball — Web 0.1.3
 CK My Apps • Created by Christos A. Kazantzoglou
 
 A standalone original 8-bit pinball game with a landscape, pixel-rendered table and its own geometry, scoring system, art and audio. The web version is separate from the native iOS project.
@@ -24,6 +24,7 @@ Open http://localhost:8000. For GitHub Pages or itch.io HTML5, upload the conten
 - Touch: hold left/right halves or bottom control buttons; hold LAUNCH, then release. You can drag downward in the right shooter lane.
 - Four targets: 150 points each; all four grant 1,200 additional points and an extra ball (maximum two extra balls per player).
 - Three initial balls per player; alternating local play, final scores and winner.
+- The one-way shooter gate closes after a successful launch. Only a ball that fails to enter the playfield can be retried without consuming a ball.
 - The save updates every second and after launch, drain, bonuses, pause and menu exit. A completed game clears its local save.
 
 ## Validation
@@ -46,3 +47,6 @@ Fixed square-looking pinball: the ball is now a smooth circular silver sphere, s
 
 ## 0.1.2
 Replaced the game icon in the Credits screen with the original CK My Apps emblem. The app icon and branding in the main menu and header are unchanged.
+
+## 0.1.3
+Fixed a physics issue where a ball could return from the playfield to the shooter lane and receive an unlimited free retry. Added a one-way shooter gate, persisted the gate state in local saves, and refreshed the scoped offline cache.

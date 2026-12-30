@@ -141,6 +141,8 @@ function draw(){
  ctx.fillStyle="#000";ctx.fillRect(0,0,P.W,P.H);
  // Asymmetric table shape, stepped rails and bumper geometry.
  for(const w of P.walls)line(w,7,c);
+ // The visible gate closes after the ball leaves the shooter lane.
+ if(s.phase==="playing"&&s.entered)line(P.shooterGate,3,c);
  // Top shooter gate and lower flipper return lanes.
  ctx.fillStyle=c;ctx.fillRect(18,209,8,54);ctx.fillRect(422,258,7,26);
  for(const [i,b] of P.bumpers.entries()){

@@ -15,3 +15,10 @@ NOT RUN — actual Safari / Chromium magnification check (browser binary unavail
 Web 0.1.2 — developer logo
 PASS — original PNG asset decodes, is referenced only in Credits, and is precached for offline use. All engine and mocked DOM regressions pass.
 NOT RUN — visual check in Safari.
+
+Web 0.1.3 — one-way shooter gate
+PASS — JavaScript syntax (engine.js, app.js, sw.js).
+PASS — all 8 existing engine tests and 3 new regression tests: 101 launch powers from 0 to 1, no post-entry shooter retries or escapes, exactly one ball consumed on drain (including the recorded maximum-power case); fast gate impact and save/reload; free failed launch and correct two-player turn change.
+PASS — versioned script URLs match scoped service-worker precache.
+PASS — existing mocked DOM/canvas contract including launch, simulated touch, save/load, and circular ball rendering.
+NOT RUN — real Chromium and iPad Safari/PWA lifecycle (the local Chromium wrapper points to a missing binary).
