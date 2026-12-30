@@ -2,7 +2,7 @@
  * Tests handlers and persistent state, not browser layout / actual touch hardware.
  * Optional dependency: @napi-rs/canvas for rendering PNG. */
 const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
-const P=require("../engine.js"),{createCanvas}=require("@napi-rs/canvas");
+const P=require("../engine.js"),S=require("../stats.js"),{createCanvas}=require("@napi-rs/canvas");
 const html=fs.readFileSync("index.html","utf8");
 const canvas=createCanvas(P.W,P.H),map=new Map(),listeners={},docListeners={},translated=[],returns=[],storage=new Map(),frames=[];
 let clock=100;
@@ -27,7 +27,7 @@ for(const m of html.matchAll(/<([a-z]+)\b([^>]*?)>/g)){
 const el=id=>{assert(map.has(id),"missing HTML element "+id);return map.get(id);};
 el("players").value="1";
 const document={documentElement:{},activeElement:null,hidden:false,getElementById:el,querySelectorAll:q=>q==="[data-i18n]"?translated:q===".return"?returns:[],createElement:()=>new El(),createTextNode:s=>s,addEventListener:(n,fn)=>(docListeners[n]??=[]).push(fn)};
-const window={Pinball:P,addEventListener:(n,fn)=>(listeners[n]??=[]).push(fn)};
+const window={Pinball:P,PinballStats:S,addEventListener:(n,fn)=>(listeners[n]??=[]).push(fn)};
 const context={window,document,navigator:{},location:{protocol:"file:"},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},performance:{now:()=>clock},requestAnimationFrame:f=>frames.push(f),console};
 vm.createContext(context);vm.runInContext(fs.readFileSync("app.js","utf8"),context);
 const click=id=>el(id).onclick();
@@ -36,9 +36,11 @@ const tick=(ms=16)=>{clock+=ms;frames.shift()?.(clock);};
 const saved=()=>JSON.parse(storage.get("ckmyapps.pinball.save.v1"));
 assert.equal(el("donateModal").hidden,false);assert.equal(el("app").inert,true);
 click("skipDonate");assert.equal(el("donateModal").hidden,true);assert.equal(el("app").inert,false);assert.equal(el("load").disabled,true);
+click("statistics");assert.equal(el("statsPage").hidden,false);assert.equal(el("statsGames").textContent,"0");assert.equal(el("leaderboard").children[0].textContent,"No completed games yet.");returns[0].onclick();
 click("settings");assert.equal(el("swatches").children.length,8);
 el("swatches").children[1].events.click[0]();assert.equal(el("swatches").children[1].attributes["aria-pressed"],"true");
 el("language").value="el";el("language").onchange();assert.equal(el("new").textContent,"ΝΕΟ ΠΑΙΧΝΙΔΙ");
+returns[0].onclick();click("statistics");assert.equal(el("statistics").textContent,"ΣΤΑΤΙΣΤΙΚΑ");assert.equal(el("leaderboard").children[0].textContent,"Δεν υπάρχει ακόμη ολοκληρωμένη παρτίδα.");returns[0].onclick();click("settings");
 el("language").value="en";el("language").onchange();el("swatches").children[0].events.click[0]();
 click("donateSettings");click("skipDonate");click("credits");assert.equal(el("creditPage").hidden,false);click("creditsBack");
 returns[0].onclick();click("new");assert.equal(el("donateModal").hidden,true);
@@ -67,3 +69,23 @@ assert(el("flipL").classList.contains("active")&&el("flipR").classList.contains(
 el("table").dispatch("pointerup",{pointerId:3});assert(!el("flipL").classList.contains("active")&&el("flipR").classList.contains("active"));
 el("table").dispatch("pointercancel",{pointerId:4});assert(!el("flipR").classList.contains("active"));
 console.log("PASS DOM contract: startup donate, skip, menu, 8 colors, language, credits, new game, save/load, replacement warning, launch, pause, keyboard and simulated multitouch handlers, circular ball geometry and position updates");
+
+// Completing a game through the actual engine and event handler writes statistics once.
+const statsSaved=()=>JSON.parse(storage.get(S.KEY)||"null");
+assert.equal(statsSaved(),null,"an unfinished or replaced game must not count");
+const activeId=saved().statsId;assert(S.idOK(activeId));
+click("back");click("load");assert.equal(saved().statsId,activeId);
+vm.runInContext('engine.s.players[0].score=2600;engine.s.players[1].score=900;while(engine.s.phase!=="finished"){if(engine.s.phase==="ready")engine.launch(.5);engine.drain();}',context);
+assert.equal(el("finishModal").hidden,false);assert.equal(statsSaved().games,1);assert.equal(statsSaved().duo,1);assert.equal(statsSaved().points,3500);assert.equal(statsSaved().top[0].score,2600);
+vm.runInContext('gameEvent("finish")',context);assert.equal(statsSaved().games,1,"duplicate completion must not count");
+click("finishMenu");click("statistics");assert.equal(el("statsGames").textContent,"1");assert.equal(el("statsBest").textContent,"2,600");assert.equal(el("statsPoints").textContent,"3,500");assert.equal(el("statsDuo").textContent,"1");assert.equal(el("leaderboard").children.length,2);
+returns[0].onclick();click("new");el("players").value="1";el("players").onchange();click("start");
+const olderSave=saved();delete olderSave.statsId;
+storage.set("ckmyapps.pinball.save.v1",JSON.stringify(olderSave));click("back");
+storage.set("ckmyapps.pinball.save.v1",JSON.stringify(olderSave));click("load");assert(S.idOK(saved().statsId));assert.notEqual(saved().statsId,activeId);
+vm.runInContext('engine.s.players[0].score=4300;while(engine.s.phase!=="finished"){if(engine.s.phase==="ready")engine.launch(.5);engine.drain();}',context);
+click("finishMenu");click("statistics");assert.equal(el("statsGames").textContent,"2");assert.equal(el("statsSolo").textContent,"1");assert.equal(el("statsDuo").textContent,"1");assert.equal(el("statsBest").textContent,"4,300");assert.equal(el("statsPoints").textContent,"7,800");assert.equal(el("leaderboard").children.length,3);
+assert.equal(el("leaderboard").children[0].children[1].children[1].textContent,"Solo");
+returns[0].onclick();click("settings");el("language").value="el";el("language").onchange();returns[0].onclick();click("statistics");
+assert.equal(el("statsBest").textContent,"4.300");assert.equal(el("leaderboard").children[0].children[1].children[1].textContent,"Μονό");
+console.log("PASS statistics UI: bilingual empty state, unfinished game excluded, Save/Load identity, completed solo and duo games, legacy save, top score/total/leaderboard and duplicate completion");

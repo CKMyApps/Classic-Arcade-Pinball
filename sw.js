@@ -2,16 +2,17 @@
 // Only public static resources within this application's registered scope are cached.
 const ROOT = new URL(self.registration.scope);
 const PREFIX = "ckmyapps-pwa-classic-arcade-pinball-" + encodeURIComponent(ROOT.pathname) + '-';
-const CACHE = PREFIX + '20261230-1';
+const CACHE = PREFIX + '20261230-2';
 const HOME = new URL('./', ROOT).href;
 const INDEX = new URL('./index.html', ROOT).href;
 const FILES = [
   "manifest.webmanifest",
   "assets/icon-192.png",
   "assets/icon-512.png",
-  "style.css?v=0.1.2",
+  "style.css?v=0.1.4",
   "engine.js?v=0.1.3",
-  "app.js?v=0.1.3",
+  "stats.js?v=0.1.4",
+  "app.js?v=0.1.4",
   "assets/ckmyapps-logo.png"
 ].map(path => new URL(path, ROOT).href);
 const STATIC = new Set(FILES);

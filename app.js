@@ -1,21 +1,21 @@
 "use strict";
-const P=window.Pinball,$=id=>document.getElementById(id);
+const P=window.Pinball,S=window.PinballStats,$=id=>document.getElementById(id);
 const SAVE="ckmyapps.pinball.save.v1",PREF="ckmyapps.pinball.prefs.v1";
 const colors=[
   ["purple","#9261e9","Purple","Μωβ"],["red","#ed5555","Red","Κόκκινο"],["green","#53da72","Green","Πράσινο"],["blue","#5384ff","Blue","Μπλε"],
   ["yellow","#f5d75b","Yellow","Κίτρινο"],["cyan","#38d5e9","Cyan","Κυανό"],["magenta","#f05bd5","Magenta","Ματζέντα"],["white","#ececf1","White","Λευκό"]
 ];
-const en={new:"NEW GAME",load:"LOAD GAME",help:"INSTRUCTIONS",settings:"SETTINGS",back:"← MENU",pause:"PAUSE",resume:"RESUME",player:"PLAYER",score:"SCORE",balls:"BALLS",left:"◀ LEFT",launch:"LAUNCH",right:"RIGHT ▶",keyboard:"← / A • SPACE • D / →",players:"Players",solo:"1 • Solo",duo:"2 • Local two-player",name1:"Player 1 name",name2:"Player 2 name",replace:"Starting a new game will replace the existing saved game.",start:"START GAME",sounds:"Sounds",language:"Language",colors:"Obstacle color",donate:"DONATE",credits:"CREDITS",support:"SUPPORT CK MY APPS",donateText:"Enjoy the game for free. If you're having fun, you can support future CK My Apps projects with a voluntary donation.",skip:"SKIP • PLAY FREE",gameover:"GAME OVER",how1:"Hold Space or LAUNCH to charge the plunger, then release. You can also drag downward in the right-side shooter lane.",how2:"Use Left Arrow / A and Right Arrow / D, or touch the left and right halves of the table. Both fingers can operate the flippers.",how3:"Hit the bumpers to score their displayed values. Light all four golden targets for 1,200 bonus points plus an extra ball, up to two extra balls per player.",how4:"Each player starts with three balls. Two players alternate when a ball drains. Highest total wins. Load Game restores the last saved local game in this browser. Press P or Pause to pause.",ready:"HOLD LAUNCH / SPACE AND RELEASE",playing:"KEEP THE BALL IN PLAY",paused:"PAUSED",bonus:"BONUS +1200",winner:"WINNER: ",tie:"TIE GAME",p1:"Player 1",p2:"Player 2",storage:"Saving is unavailable in this browser."};
-const el={new:"ΝΕΟ ΠΑΙΧΝΙΔΙ",load:"ΦΟΡΤΩΣΗ",help:"ΟΔΗΓΙΕΣ",settings:"ΡΥΘΜΙΣΕΙΣ",back:"← ΜΕΝΟΥ",pause:"ΠΑΥΣΗ",resume:"ΣΥΝΕΧΕΙΑ",player:"ΠΑΙΚΤΗΣ",score:"ΣΚΟΡ",balls:"ΜΠΑΛΕΣ",left:"◀ ΑΡΙΣΤΕΡΑ",launch:"ΕΚΤΟΞΕΥΣΗ",right:"ΔΕΞΙΑ ▶",keyboard:"← / A • SPACE • D / →",players:"Παίκτες",solo:"1 • Μονό",duo:"2 • Τοπικό διπλό",name1:"Όνομα παίκτη 1",name2:"Όνομα παίκτη 2",replace:"Η έναρξη νέου παιχνιδιού θα αντικαταστήσει την υπάρχουσα αποθήκευση.",start:"ΕΝΑΡΞΗ",sounds:"Ήχοι",language:"Γλώσσα",colors:"Χρώμα εμποδίων",donate:"ΔΩΡΕΑ",credits:"ΔΗΜΙΟΥΡΓΟΙ",support:"ΣΤΗΡΙΞΕ ΤΟ CK MY APPS",donateText:"Απόλαυσε δωρεάν το παιχνίδι. Αν σου αρέσει, μπορείς προαιρετικά να στηρίξεις τις επόμενες δημιουργίες του CK My Apps.",skip:"ΠΑΡΑΛΕΙΨΗ • ΔΩΡΕΑΝ ΠΑΙΧΝΙΔΙ",gameover:"ΤΕΛΟΣ ΠΑΙΧΝΙΔΙΟΥ",how1:"Κράτησε πατημένο το Space ή την ΕΚΤΟΞΕΥΣΗ και άφησε για να πετάξεις την μπάλα. Μπορείς επίσης να σύρεις προς τα κάτω στη δεξιά λωρίδα.",how2:"Χρησιμοποίησε τα βελάκια ή A και D, ή άγγιξε το αριστερό και δεξί μισό του τραπεζιού. Μπορείς να χειριστείς και τις δύο ρακέτες μαζί.",how3:"Χτύπησε τους προσκρουστήρες για τους αναγραφόμενους πόντους. Φώτισε και τους τέσσερις χρυσούς στόχους για μπόνους 1.200 πόντων και μία extra μπάλα (έως δύο ανά παίκτη).",how4:"Κάθε παίκτης ξεκινά με τρεις μπάλες. Στο διπλό η σειρά αλλάζει όταν χαθεί η μπάλα. Κερδίζει το μεγαλύτερο σκορ. Η Φόρτωση επαναφέρει την τελευταία παρτίδα στον ίδιο browser. Με P ή ΠΑΥΣΗ σταματάς προσωρινά.",ready:"ΚΡΑΤΗΣΕ ΕΚΤΟΞΕΥΣΗ Ή SPACE ΚΑΙ ΑΦΗΣΕ",playing:"ΚΡΑΤΗΣΕ ΤΗΝ ΜΠΑΛΑ ΣΤΟ ΠΑΙΧΝΙΔΙ",paused:"ΠΑΥΣΗ",bonus:"ΜΠΟΝΟΥΣ +1200",winner:"ΝΙΚΗΤΗΣ: ",tie:"ΙΣΟΠΑΛΙΑ",p1:"Παίκτης 1",p2:"Παίκτης 2",storage:"Η αποθήκευση δεν είναι διαθέσιμη."};
+const en={new:"NEW GAME",load:"LOAD GAME",help:"INSTRUCTIONS",settings:"SETTINGS",back:"← MENU",pause:"PAUSE",resume:"RESUME",player:"PLAYER",score:"SCORE",balls:"BALLS",left:"◀ LEFT",launch:"LAUNCH",right:"RIGHT ▶",keyboard:"← / A • SPACE • D / →",players:"Players",solo:"1 • Solo",duo:"2 • Local two-player",name1:"Player 1 name",name2:"Player 2 name",replace:"Starting a new game will replace the existing saved game.",start:"START GAME",sounds:"Sounds",language:"Language",colors:"Obstacle color",donate:"DONATE",credits:"CREDITS",support:"SUPPORT CK MY APPS",donateText:"Enjoy the game for free. If you're having fun, you can support future CK My Apps projects with a voluntary donation.",skip:"SKIP • PLAY FREE",gameover:"GAME OVER",how1:"Hold Space or LAUNCH to charge the plunger, then release. You can also drag downward in the right-side shooter lane.",how2:"Use Left Arrow / A and Right Arrow / D, or touch the left and right halves of the table. Both fingers can operate the flippers.",how3:"Hit the bumpers to score their displayed values. Light all four golden targets for 1,200 bonus points plus an extra ball, up to two extra balls per player.",how4:"Each player starts with three balls. Two players alternate when a ball drains. Highest total wins. Load Game restores the last saved local game in this browser. Press P or Pause to pause.",ready:"HOLD LAUNCH / SPACE AND RELEASE",playing:"KEEP THE BALL IN PLAY",paused:"PAUSED",bonus:"BONUS +1200",winner:"WINNER: ",tie:"TIE GAME",p1:"Player 1",p2:"Player 2",storage:"Saving is unavailable in this browser.",statistics:"STATISTICS",bestScore:"HIGH SCORE",completed:"COMPLETED GAMES",totalPoints:"TOTAL POINTS",soloGames:"SOLO GAMES",duoGames:"TWO-PLAYER GAMES",topScores:"TOP 10 SCORES",statsLocal:"Completed games only. Scores are saved on this device.",noScores:"No completed games yet.",modeSolo:"Solo",modeDuo:"Two-player"};
+const el={new:"ΝΕΟ ΠΑΙΧΝΙΔΙ",load:"ΦΟΡΤΩΣΗ",help:"ΟΔΗΓΙΕΣ",settings:"ΡΥΘΜΙΣΕΙΣ",back:"← ΜΕΝΟΥ",pause:"ΠΑΥΣΗ",resume:"ΣΥΝΕΧΕΙΑ",player:"ΠΑΙΚΤΗΣ",score:"ΣΚΟΡ",balls:"ΜΠΑΛΕΣ",left:"◀ ΑΡΙΣΤΕΡΑ",launch:"ΕΚΤΟΞΕΥΣΗ",right:"ΔΕΞΙΑ ▶",keyboard:"← / A • SPACE • D / →",players:"Παίκτες",solo:"1 • Μονό",duo:"2 • Τοπικό διπλό",name1:"Όνομα παίκτη 1",name2:"Όνομα παίκτη 2",replace:"Η έναρξη νέου παιχνιδιού θα αντικαταστήσει την υπάρχουσα αποθήκευση.",start:"ΕΝΑΡΞΗ",sounds:"Ήχοι",language:"Γλώσσα",colors:"Χρώμα εμποδίων",donate:"ΔΩΡΕΑ",credits:"ΔΗΜΙΟΥΡΓΟΙ",support:"ΣΤΗΡΙΞΕ ΤΟ CK MY APPS",donateText:"Απόλαυσε δωρεάν το παιχνίδι. Αν σου αρέσει, μπορείς προαιρετικά να στηρίξεις τις επόμενες δημιουργίες του CK My Apps.",skip:"ΠΑΡΑΛΕΙΨΗ • ΔΩΡΕΑΝ ΠΑΙΧΝΙΔΙ",gameover:"ΤΕΛΟΣ ΠΑΙΧΝΙΔΙΟΥ",how1:"Κράτησε πατημένο το Space ή την ΕΚΤΟΞΕΥΣΗ και άφησε για να πετάξεις την μπάλα. Μπορείς επίσης να σύρεις προς τα κάτω στη δεξιά λωρίδα.",how2:"Χρησιμοποίησε τα βελάκια ή A και D, ή άγγιξε το αριστερό και δεξί μισό του τραπεζιού. Μπορείς να χειριστείς και τις δύο ρακέτες μαζί.",how3:"Χτύπησε τους προσκρουστήρες για τους αναγραφόμενους πόντους. Φώτισε και τους τέσσερις χρυσούς στόχους για μπόνους 1.200 πόντων και μία extra μπάλα (έως δύο ανά παίκτη).",how4:"Κάθε παίκτης ξεκινά με τρεις μπάλες. Στο διπλό η σειρά αλλάζει όταν χαθεί η μπάλα. Κερδίζει το μεγαλύτερο σκορ. Η Φόρτωση επαναφέρει την τελευταία παρτίδα στον ίδιο browser. Με P ή ΠΑΥΣΗ σταματάς προσωρινά.",ready:"ΚΡΑΤΗΣΕ ΕΚΤΟΞΕΥΣΗ Ή SPACE ΚΑΙ ΑΦΗΣΕ",playing:"ΚΡΑΤΗΣΕ ΤΗΝ ΜΠΑΛΑ ΣΤΟ ΠΑΙΧΝΙΔΙ",paused:"ΠΑΥΣΗ",bonus:"ΜΠΟΝΟΥΣ +1200",winner:"ΝΙΚΗΤΗΣ: ",tie:"ΙΣΟΠΑΛΙΑ",p1:"Παίκτης 1",p2:"Παίκτης 2",storage:"Η αποθήκευση δεν είναι διαθέσιμη.",statistics:"ΣΤΑΤΙΣΤΙΚΑ",bestScore:"ΡΕΚΟΡ ΣΚΟΡ",completed:"ΟΛΟΚΛΗΡΩΜΕΝΕΣ ΠΑΡΤΙΔΕΣ",totalPoints:"ΣΥΝΟΛΟ ΠΟΝΤΩΝ",soloGames:"ΜΟΝΕΣ ΠΑΡΤΙΔΕΣ",duoGames:"ΔΙΠΛΕΣ ΠΑΡΤΙΔΕΣ",topScores:"10 ΚΑΛΥΤΕΡΑ ΣΚΟΡ",statsLocal:"Μόνο ολοκληρωμένες παρτίδες. Τα σκορ αποθηκεύονται στη συσκευή.",noScores:"Δεν υπάρχει ακόμη ολοκληρωμένη παρτίδα.",modeSolo:"Μονό",modeDuo:"Διπλό"};
 const get=(k)=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 const remove=(k)=>{try{localStorage.removeItem(k)}catch{}};
 const old=get(PREF)||{};
 const prefs={sound:old.sound!==false,language:old.language==="el"?"el":"en",color:colors.some(c=>c[0]===old.color)?old.color:"purple"};
 const t=k=>(prefs.language==="el"?el:en)[k]||k;
-const screens=["menu","game","setup","instructions","options","creditPage"];
+const screens=["menu","game","setup","instructions","options","creditPage","statsPage"];
 let engine=null,screen="menu",paused=false,charge=null,flash={},noticeUntil=0,acc=0,last=0,lastSave=0,storageOk=true;
-let keyLeft=false,keyRight=false;
+let keyLeft=false,keyRight=false,statsWriteFailed=false;
 const pointerRoles=new Map();
 const tableCanvas=$("table");
 const ctx=tableCanvas.getContext("2d",{alpha:false});ctx.imageSmoothingEnabled=false;
@@ -38,7 +38,7 @@ function tone(kind){
  if(!def[kind])return;
  try{const [a,b,d]=def[kind],o=audio.createOscillator(),g=audio.createGain(),n=audio.currentTime;o.type=kind==="flipper"?"triangle":"square";o.frequency.setValueAtTime(a,n);o.frequency.exponentialRampToValueAtTime(b,n+d);g.gain.setValueAtTime(.035,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(audio.destination);o.start(n);o.stop(n+d);}catch{}
 }
-function show(id){screens.forEach(x=>$(x).hidden=x!==id);screen=id;clearInput();last=0;acc=0;if(id==="menu")refreshLoad();}
+function show(id){screens.forEach(x=>$(x).hidden=x!==id);screen=id;clearInput();last=0;acc=0;if(id==="menu")refreshLoad();if(id==="statsPage")renderStatistics();}
 function refreshLoad(){ $("load").disabled=!P.valid(get(SAVE));}
 function save(){if(engine&&engine.s.phase!=="finished"){storageOk=put(SAVE,engine.snapshot());}}
 function prefSave(){put(PREF,prefs);}
@@ -46,13 +46,15 @@ function clearInput(){keyLeft=keyRight=false;pointerRoles.clear();charge=null;en
 function translate(){
  document.documentElement.lang=prefs.language;document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
  $("name1").placeholder=t("p1");$("name2").placeholder=t("p2");$("language").value=prefs.language;$("sounds").checked=prefs.sound;
- $("pause").textContent=t(paused?"resume":"pause");renderSwatches();hud();
+ $("pause").textContent=t(paused?"resume":"pause");renderSwatches();hud();if(screen==="statsPage")renderStatistics();
 }
 function renderSwatches(){
  $("swatches").replaceChildren();
  colors.forEach(c=>{const b=document.createElement("button");b.className="swatch";b.type="button";b.setAttribute("aria-pressed",String(prefs.color===c[0]));const chip=document.createElement("i");chip.style.background=c[1];b.append(chip,document.createTextNode(c[prefs.language==="el"?3:2]));b.addEventListener("click",()=>{prefs.color=c[0];prefSave();renderSwatches();draw();});$("swatches").append(b);});
 }
 function openGame(s){
+ // Assign an identity once, including when a pre-statistics save is loaded.
+ if(!S.idOK(s.statsId))s={...s,statsId:S.newId()};
  engine=new P.Engine(s,gameEvent);paused=false;noticeUntil=0;flash={};show("game");$("pause").textContent=t("pause");$("banner").hidden=true;save();hud();draw();
 }
 function gameEvent(kind,i){
@@ -60,7 +62,21 @@ function gameEvent(kind,i){
  if(kind==="bumper")flash[i]=performance.now()+150;
  if(kind==="bonus"){noticeUntil=performance.now()+1200;$("banner").textContent=t("bonus");}
  if(["drain","retry","launch","bonus"].includes(kind))save();
- if(kind==="finish"){remove(SAVE);clearInput();paused=true;finish();}
+ if(kind==="finish"){statsWriteFailed=!put(S.KEY,S.record(get(S.KEY),engine.snapshot()));remove(SAVE);clearInput();paused=true;finish();}
+}
+function renderStatistics(){
+ const s=S.read(get(S.KEY)),number=n=>n.toLocaleString(prefs.language==="el"?"el-GR":"en-US");
+ $("statsBest").textContent=number(s.top[0]?.score||0);
+ $("statsGames").textContent=number(s.games);$("statsPoints").textContent=number(s.points);
+ $("statsSolo").textContent=number(s.solo);$("statsDuo").textContent=number(s.duo);
+ $("statsWarning").hidden=!statsWriteFailed;
+ const list=$("leaderboard");list.replaceChildren();
+ if(!s.top.length){const p=document.createElement("p");p.className="stats-empty";p.textContent=t("noScores");list.append(p);return;}
+ s.top.forEach((entry,i)=>{
+  const row=document.createElement("div"),rank=document.createElement("span"),who=document.createElement("div"),name=document.createElement("strong"),mode=document.createElement("small"),score=document.createElement("strong");
+  row.className="leader-row";rank.className="leader-rank";rank.textContent=String(i+1);who.className="leader-who";name.textContent=entry.name;mode.textContent=t(entry.mode===1?"modeSolo":"modeDuo");score.className="leader-score";score.textContent=number(entry.score);
+  who.append(name,mode);row.append(rank,who,score);list.append(row);
+ });
 }
 function finish(){
  const rows=$("finalScores");rows.replaceChildren();
@@ -114,7 +130,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&screen==="
 window.addEventListener("pagehide",()=>{if(screen==="game")save();});
 $("new").onclick=()=>{unlock();$("replaceNote").hidden=!P.valid(get(SAVE));show("setup");};
 $("load").onclick=()=>{unlock();const s=get(SAVE);if(P.valid(s))openGame(s);else refreshLoad();};
-$("help").onclick=()=>show("instructions");$("settings").onclick=()=>show("options");
+$("statistics").onclick=()=>show("statsPage");$("help").onclick=()=>show("instructions");$("settings").onclick=()=>show("options");
 document.querySelectorAll(".return").forEach(b=>b.onclick=()=>show("menu"));
 $("players").onchange=()=>$("name2row").hidden=$("players").value!=="2";
 $("start").onclick=()=>{unlock();const a=$("name1").value.trim()||t("p1"),b=$("name2").value.trim()||t("p2");openGame(P.create($("players").value==="2"?[a,b]:[a]));};

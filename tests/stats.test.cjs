@@ -1,0 +1,17 @@
+const assert=require("node:assert/strict"),S=require("../stats.js");
+const finished=(id,...scores)=>({phase:"finished",statsId:id,players:scores.map((score,i)=>({name:"Player "+(i+1),score,balls:0}))});
+let s=S.empty();
+assert.equal(S.record(s,{...finished("incomplete",200),phase:"playing"}).games,0);
+assert.equal(S.record(s,{...finished("unfinished",200),players:[{name:"A",score:200,balls:1}]}).games,0);
+s=S.record(s,finished("solo",1000));s=S.record(s,finished("duo",5000,2500));
+assert.deepEqual([s.games,s.solo,s.duo,s.points],[2,1,1,8500]);
+assert.deepEqual(s.top.map(p=>p.score),[5000,2500,1000]);
+assert.deepEqual(S.record(s,finished("duo",9999,8888)),s);
+for(let i=0;i<20;i++)s=S.record(s,finished("game-"+i,i*1000));
+assert.equal(s.games,22);assert.equal(s.solo,21);assert.equal(s.duo,1);
+assert.equal(s.top.length,10);assert.equal(s.top[0].score,19000);assert.equal(s.top[9].score,10000);
+assert.deepEqual(S.read(JSON.parse(JSON.stringify(s))),s);
+assert.deepEqual(S.read({version:2}),S.empty());
+assert(S.idOK(S.newId()));assert.notEqual(S.newId(),S.newId());
+assert.equal(S.record(s,finished("",5000)).games,22);
+console.log("PASS statistics model: completed-only, solo/duo totals, points, sorted capped top 10, deduplication, roundtrip, invalid data");

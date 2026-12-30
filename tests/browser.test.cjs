@@ -8,6 +8,7 @@ const assert=require("node:assert/strict");
  assert(await p.locator("#paypal").getAttribute("href")==="https://www.paypal.com/donate/?hosted_button_id=UR3QDVNHJ22GA");
  await p.locator("#skipDonate").click();assert(await p.locator("#donateModal").isHidden());assert(await p.locator("#load").isDisabled());
  await p.screenshot({path:"tests/menu-desktop.png",fullPage:true});
+ await p.locator("#statistics").click();assert(await p.locator("#statsPage").isVisible());assert.equal(await p.locator("#statsGames").innerText(),"0");assert.equal(await p.locator("#leaderboard").innerText(),"No completed games yet.");await p.locator("#statsPage .return").click();
  await p.locator("#settings").click();assert.equal(await p.locator(".swatch").count(),8);
  await p.locator(".swatch").nth(1).click();assert.equal(await p.locator(".swatch").nth(1).getAttribute("aria-pressed"),"true");
  await p.locator("#sounds").uncheck();await p.locator("#language").selectOption("el");assert.equal(await p.locator("#credits").innerText(),"ΔΗΜΙΟΥΡΓΟΙ");

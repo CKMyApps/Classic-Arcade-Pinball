@@ -22,3 +22,10 @@ PASS — all 8 existing engine tests and 3 new regression tests: 101 launch powe
 PASS — versioned script URLs match scoped service-worker precache.
 PASS — existing mocked DOM/canvas contract including launch, simulated touch, save/load, and circular ball rendering.
 NOT RUN — real Chromium and iPad Safari/PWA lifecycle (the local Chromium wrapper points to a missing binary).
+
+Web 0.1.4 — local statistics
+PASS — JS syntax (app.js, stats.js, sw.js); all 11 existing engine tests, including the 101-power shooter gate regression.
+PASS — statistics model: completed games only, solo/duo counts, combined points, top 10 sorted scores, duplicate game ID prevention, invalid data and serialization.
+PASS — application DOM/canvas contract plus statistics navigation, Greek/English empty and populated views, actual game-over events for solo and duo, no count for abandoned games, legacy saved-game migration, save/load identity, and duplicate completion protection.
+PASS — all versioned styles/scripts are in the scoped offline precache; simulated service-worker install includes the statistics module; Cloudflare analytics beacon remains single.
+NOT RUN — real Chromium/Safari touch, PWA lifecycle, and visual viewport check (local Chromium executable unavailable).

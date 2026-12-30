@@ -1,4 +1,4 @@
-# Classic Arcade Pinball — Web 0.1.3
+# Classic Arcade Pinball — Web 0.1.4
 CK My Apps • Created by Christos A. Kazantzoglou
 
 A standalone original 8-bit pinball game with a landscape, pixel-rendered table and its own geometry, scoring system, art and audio. The web version is separate from the native iOS project.
@@ -13,6 +13,7 @@ Open http://localhost:8000. For GitHub Pages or itch.io HTML5, upload the conten
 ## Menu
 - New Game (1 or 2 local players, editable names).
 - Load Game (BOWL-style: one automatic local save, same origin/browser/device; no slots). New Game clearly warns if it will replace an existing game.
+- Statistics: completed matches, solo/two-player totals, combined points, all-time high score and the top 10 individual scores. Statistics are local to this browser/device and only recorded at Game Over.
 - Instructions.
 - Settings: sounds toggle, English/Greek, eight obstacle colors: Purple, Red, Green, Blue, Yellow, Cyan, Magenta, White; Donate and Credits.
 - Full-screen button when supported by the browser.
@@ -30,6 +31,7 @@ Open http://localhost:8000. For GitHub Pages or itch.io HTML5, upload the conten
 ## Validation
 ```sh
 node tests/engine.test.cjs
+node tests/stats.test.cjs
 ```
 The optional DOM handler test requires @napi-rs/canvas. Run from this directory:
 ```sh
@@ -50,3 +52,6 @@ Replaced the game icon in the Credits screen with the original CK My Apps emblem
 
 ## 0.1.3
 Fixed a physics issue where a ball could return from the playfield to the shooter lane and receive an unlimited free retry. Added a one-way shooter gate, persisted the gate state in local saves, and refreshed the scoped offline cache.
+
+## 0.1.4
+Added bilingual statistics and a local top-10 leaderboard. Existing saved games are preserved and receive a statistics ID on load, so they count when completed. Past completed games were not tracked by earlier builds. Updated PWA cache for offline statistics.

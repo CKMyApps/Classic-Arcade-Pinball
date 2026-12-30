@@ -48,3 +48,30 @@ body{padding:5px 12px 8px}.topbar{padding-bottom:5px}.brand img{width:30px;heigh
 
 /* Developer emblem belongs on Credits, not on the game icon. */
 .credits-logo{display:block;width:112px;height:112px;max-width:100%;object-fit:contain;margin:0 auto 18px}
+
+/* Local statistics, using the cabinet's original gold/purple arcade palette. */
+.stats-panel{width:min(100%,540px);font-variant-numeric:tabular-nums}
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;text-align:left}
+.stat{min-width:0;background:#0c0914;border:1px solid #493858;border-radius:8px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.stat span{font-size:10px;letter-spacing:.065em;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+.stat strong{color:var(--white);font-size:clamp(18px,4vw,24px);line-height:1.12;overflow-wrap:anywhere}
+.stat-best{grid-column:1/-1;border-color:#997b46;text-align:center;background:linear-gradient(130deg,#251940,#100b19)}
+.stat-best strong{color:var(--gold);font-size:clamp(28px,7vw,42px);letter-spacing:.06em}
+.stats-panel h3{margin:22px 0 8px;color:var(--gold)}
+.leaderboard{border:1px solid #4e3c66;border-radius:8px;background:#100b19;text-align:left;overflow:hidden}
+.leader-row{display:grid;grid-template-columns:2ch minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 11px;border-bottom:1px solid #362a44}
+.leader-row:last-child{border-bottom:0}
+.leader-rank{color:var(--muted);font-size:12px;text-align:center}
+.leader-row:first-child .leader-rank,.leader-row:first-child .leader-score{color:var(--gold)}
+.leader-who{display:flex;flex-direction:column;gap:3px;min-width:0}
+.leader-who strong{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leader-who small{color:var(--muted);font-size:10px}
+.leader-score{font-size:clamp(12px,3vw,17px);color:var(--white);max-width:16ch;overflow-wrap:anywhere;text-align:right}
+.stats-empty,.stats-note{color:var(--muted);font-size:12px;line-height:1.5}
+.stats-empty{padding:8px 13px;text-align:center}
+.stats-note{margin:12px 0 18px}
+@media (orientation:landscape) and (max-height:560px){
+  .menu .menu-icon{width:50px;height:50px;margin-bottom:6px}
+  .menu .version{margin-top:7px}
+  .stats-panel{align-self:flex-start}
+}
